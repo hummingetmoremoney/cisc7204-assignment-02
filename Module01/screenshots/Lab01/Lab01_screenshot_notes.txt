@@ -1,0 +1,131 @@
+--------------------------------------------------------------------------------
+Lab01_01_import_and_load_data:
+--------------------------------------------------------------------------------
+This screenshot opens the lab and reads the immigration data. The Excel file is
+loaded with pandas.read_excel, using the Canada by Citizenship sheet while the
+title rows above the table and the footnote rows below it are skipped. The
+message at the end confirms that the table is now held in memory as a dataframe.
+
+--------------------------------------------------------------------------------
+Lab01_02_explore_structure_part_1:
+--------------------------------------------------------------------------------
+The first look at the data uses head() and tail() to show the outermost rows,
+then info() for a one screen summary of column names, counts and types. The
+columns are mostly numbers for the years, plus a few text fields such as country,
+continent and region. The output also shows that the table holds one row per
+source country.
+
+--------------------------------------------------------------------------------
+Lab01_02_explore_structure_part_2:
+--------------------------------------------------------------------------------
+This part checks how pandas stores the labels of the table. columns and index
+return Index objects rather than plain lists, and tolist() turns each of them
+into a list. shape gives the size of the table as rows by columns, which is the
+first number to quote whenever the data is described later.
+
+--------------------------------------------------------------------------------
+Lab01_03_clean_and_total:
+--------------------------------------------------------------------------------
+Five columns that the analysis does not need are dropped, and the remaining
+headers are renamed to Country, Continent and Region so that later code reads
+like plain English. A Total column is then added by summing each row across the
+years. In pandas 3 that sum has to be limited to the year columns, because
+adding the text columns into the same row sum raises an error. The null count and
+describe() close the section.
+
+--------------------------------------------------------------------------------
+Lab01_04_select_columns:
+--------------------------------------------------------------------------------
+Two ways of taking a column are compared. df_can.Country returns a single Series
+with the country names, while passing a list of labels returns a dataframe and
+allows several columns at once. The second cell keeps the country name together
+with a few early years, which is the shape needed before any plotting.
+
+--------------------------------------------------------------------------------
+Lab01_05_set_index:
+--------------------------------------------------------------------------------
+The default row numbers are replaced by the country name, so a country can be
+looked up directly instead of by its position. The check with head(3) shows the
+name sitting in the index column. From this point every row lookup in the lab
+uses the country name.
+
+--------------------------------------------------------------------------------
+Lab01_06_row_scenarios_japan:
+--------------------------------------------------------------------------------
+Three ways of reaching the same row are shown for Japan: loc by name, iloc by
+position, and a true or false test on the index. A single year and a short run of
+years are then taken in the same two ways. All versions return the same values,
+which shows that name based and position based selection are interchangeable once
+the position is known.
+
+--------------------------------------------------------------------------------
+Lab01_07_exercise_haiti_row:
+--------------------------------------------------------------------------------
+The same three scenarios are repeated for Haiti as the exercise asks. The whole
+row, one year, and a run of years are returned with loc. The row places Haiti
+under Latin America and the Caribbean, and the early years are far larger than
+the later ones, which matters for the case study in the next lab.
+
+--------------------------------------------------------------------------------
+Lab01_08_year_columns_as_string:
+--------------------------------------------------------------------------------
+The year columns were integers, so a call such as df_can.loc['Japan', 2013] could
+be read either as a label or as a position. Casting every column name to text
+removes that doubt. A years list of strings from 1980 to 2013 is prepared in the
+same step, and later code selects and plots with that list.
+
+--------------------------------------------------------------------------------
+Lab01_09_exercise_haiti_series:
+--------------------------------------------------------------------------------
+The exercise builds the same kind of year list for the range that starts in 1990,
+then uses it to pull the Haiti row as a series. Only the requested years come
+back, with the year as the index and the count as the value. This series is the
+object that becomes a line plot in the next lab.
+
+--------------------------------------------------------------------------------
+Lab01_10_filter_asia:
+--------------------------------------------------------------------------------
+A true or false value is created for every row by comparing the Continent column
+with Asia. Passing that result back into the dataframe keeps only the Asian
+countries. Two conditions joined with & narrow the result further to Southern
+Asia, and the note in the cell records that pandas needs the symbol instead of
+the word and.
+
+--------------------------------------------------------------------------------
+Lab01_11_exercise_southern_africa:
+--------------------------------------------------------------------------------
+The exercise applies the same pattern to Africa and Southern Africa. The filtered
+table is stored under its own name and its length is printed before the table
+itself is shown. The count is small, which is what a single African region should
+look like next to a whole continent.
+
+--------------------------------------------------------------------------------
+Lab01_12_sort_top5:
+--------------------------------------------------------------------------------
+Rows are ordered by the Total column in descending order and the first five are
+kept. The result is the group of countries that sent the most immigrants over the
+whole period. The sort is done in place, so the order of the dataframe itself
+changes and later code depends on that order.
+
+--------------------------------------------------------------------------------
+Lab01_13_exercise_top3_2010:
+--------------------------------------------------------------------------------
+The exercise repeats the sort for one year instead of the whole period, then
+keeps the first three rows. The result lists the three leading source countries
+for that year with their counts. Set beside the totals above, it shows that a
+country can lead in a single year without leading over the whole period.
+
+--------------------------------------------------------------------------------
+Lab01_14_completion:
+--------------------------------------------------------------------------------
+The lab closes once the dataframe is clean, indexed and filtered. The skills shown
+here are the ones reused in the following labs, where the same country rows turn
+into line plots. Nothing is drawn in this lab, so all figures belong to Lab 02.
+
+--------------------------------------------------------------------------------
+15 images, covering the whole notebook from the title cell to the closing remark.
+The lab is essentially a preparation step. It establishes that the data loads
+correctly, that the labels are sensible after renaming, and that a single country
+row can be reached by name rather than by a remembered row number, which is the
+condition for everything that follows.
+--------------------------------------------------------------------------------

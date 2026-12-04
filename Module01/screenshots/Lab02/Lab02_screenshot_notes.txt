@@ -1,0 +1,101 @@
+--------------------------------------------------------------------------------
+Lab02_01_import_and_load_data:
+--------------------------------------------------------------------------------
+The second lab starts from a clean csv instead of the Excel file, so the drop and
+rename steps are no longer needed. The data is loaded with read_csv and the
+country name is put on the index. A short head(3) confirms the shape of the table
+before any plotting begins.
+
+--------------------------------------------------------------------------------
+Lab02_02_years_and_matplotlib_setup:
+--------------------------------------------------------------------------------
+The list of year labels is rebuilt for plotting, then matplotlib is imported
+through its pyplot interface, with the inline setting so figures appear inside
+the notebook. The version is printed and the ggplot style is applied. The style
+only changes how a figure looks, not what the data says.
+
+--------------------------------------------------------------------------------
+Lab02_03_haiti_series:
+--------------------------------------------------------------------------------
+The Haiti case is introduced with the 2010 earthquake as background. The row for
+Haiti is taken across all years and kept as a series, with the years as the index
+and the counts as the values. The first few numbers already show that this series
+is far from flat.
+
+--------------------------------------------------------------------------------
+Lab02_04_haiti_line_plot:
+--------------------------------------------------------------------------------
+Appending plot() to the series draws a line without any further setup, and pandas
+puts the years on the horizontal axis by itself. The second cell adds a title and
+a label for each axis. Those labels are what make the figure readable when it
+stands alone without the code.
+
+--------------------------------------------------------------------------------
+Lab02_05_annotate_2010:
+--------------------------------------------------------------------------------
+The index is converted back to numbers so that a year can be used directly as a
+position on the axis. A text label is then placed near the peak with plt.text.
+The annotation points at the jump in the last few years, which is the event the
+case study is about.
+
+--------------------------------------------------------------------------------
+Lab02_06_china_india_step_1:
+--------------------------------------------------------------------------------
+Two countries are selected together by passing their names as a list to loc. The
+result is a dataframe with one row per country and one column per year. At this
+stage the table is still in the wrong orientation for a time line.
+
+--------------------------------------------------------------------------------
+Lab02_07_china_india_step_2:
+--------------------------------------------------------------------------------
+The dataframe is plotted as it stands, and the figure comes out with the years
+stacked as separate lines instead of running along the axis. The reason is that
+pandas draws the index on the horizontal axis and treats every column as its own
+line. Seeing the wrong figure first is what makes the fix in the next step mean
+something.
+
+--------------------------------------------------------------------------------
+Lab02_08_transpose_fix:
+--------------------------------------------------------------------------------
+Swapping rows and columns puts the years in the index and the two countries as
+columns. The printed table now has one row per year, which is the layout pandas
+expects for a trend. This single step is the whole difference between the two
+figures.
+
+--------------------------------------------------------------------------------
+Lab02_09_china_india_plot:
+--------------------------------------------------------------------------------
+The transposed table is plotted, with the year values converted to numbers, so
+both countries share one set of axes and one legend. Titles and axis labels are
+added as before. The two lines follow a similar path over the whole period, and
+China moves ahead near the end.
+
+--------------------------------------------------------------------------------
+Lab02_10_top5_table:
+--------------------------------------------------------------------------------
+The five largest source countries are taken from the sorted total column and
+transposed so that each year becomes a row. Printing the table shows the size of
+each country in every year before anything is drawn. It also makes clear that the
+five series cover very different ranges.
+
+--------------------------------------------------------------------------------
+Lab02_11_top5_plot:
+--------------------------------------------------------------------------------
+The same table is drawn on a wider figure so that five lines stay readable. A
+legend names each country and both axes are labelled. The wider size is a
+practical choice, since five series on a small canvas overlap and are hard to
+follow.
+
+--------------------------------------------------------------------------------
+Lab02_12_completion:
+--------------------------------------------------------------------------------
+The lab ends after the comparison of the five leading countries. The figure type
+stays the same throughout and only the data handed to it changes. That pattern is
+what the later modules extend with other chart types.
+
+--------------------------------------------------------------------------------
+12 images, covering the whole notebook from the title cell to the closing remark.
+The lab shows how one line of plotting code can carry a message, and why the
+orientation of the table decides whether that message appears. The same method
+then scales from one country to two and finally to five.
+--------------------------------------------------------------------------------

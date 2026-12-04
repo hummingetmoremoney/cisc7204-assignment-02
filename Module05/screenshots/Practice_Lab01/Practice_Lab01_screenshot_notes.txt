@@ -1,0 +1,59 @@
+----------------------------------------
+Lab01_01_import_and_load_data:
+----------------------------------------
+The notebook opens with the setup cells, the usual pandas, numpy, matplotlib, seaborn and folium imports, and the line that loads the wildfire data. The install lines are kept as comments because all four libraries are already present. The output at the end of the block confirms that the file was read into a dataframe.
+
+----------------------------------------
+Lab01_02_inspect_data:
+----------------------------------------
+The first five rows, the column list and the data types. Date arrives as text, so the next cell converts it and adds two columns, Year and Month, which every later chart uses. The last output repeats the data types to show the two new integer columns.
+
+----------------------------------------
+Lab01_03_task1_1_fire_area_over_time:
+----------------------------------------
+TASK 1.1. The fire area is grouped by year and averaged, then drawn as a pandas line plot. The curve rises and falls with no clear upward trend; the tallest point is around 2012, which the next task looks at more closely.
+
+----------------------------------------
+Lab01_04_task1_2_fire_area_year_month:
+----------------------------------------
+TASK 1.2. The same quantity is grouped by year and month instead of by year, so the seasonal rhythm appears. Each year shows a spike in the summer months, and the highest peak sits between April 2011 and the start of 2012.
+
+----------------------------------------
+Lab01_05_task1_3_brightness_by_region:
+----------------------------------------
+TASK 1.3. The regions in the file are listed first, then a seaborn bar plot shows the mean fire brightness for each of the seven. The bars are close to each other, so the average brightness says little about where the fires are: the regions differ much more in how many fire pixels they contain.
+
+----------------------------------------
+Lab01_06_task1_4_pie_pixel_share:
+----------------------------------------
+TASK 1.4. The pixel counts are summed per region and shown as a pie chart with percentages. Two regions, Northern Territory and Western Australia, take about two thirds of all pixels, while Tasmania and South Australia together stay under three percent.
+
+----------------------------------------
+Lab01_07_task1_5_pie_with_legend:
+----------------------------------------
+TASK 1.5. The percentages on the small slices overlapped, so the autopct argument is dropped and the shares are moved into the legend, one entry per region with two decimals. The pie keeps the same shape and every value is readable.
+
+----------------------------------------
+Lab01_08_task1_6_histogram:
+----------------------------------------
+TASK 1.6. A matplotlib histogram of mean fire brightness with twenty bins. Almost all observations sit between 290 and 350 Kelvin, with a long thin tail towards the high values, which is why the mean alone is not a good summary.
+
+----------------------------------------
+Lab01_09_task1_7_hist_by_region:
+----------------------------------------
+TASK 1.7. The same histogram drawn with seaborn and region passed as hue. With translucent bars it is hard to tell which colour belongs to which region where the curves overlap, which motivates the stacked version in the next cell.
+
+----------------------------------------
+Lab01_10_task1_7_hist_stacked:
+----------------------------------------
+TASK 1.7 continued. The multiple argument is set to stack, so each bin is split into the contributions of the seven regions. The total height now reads directly as the number of observations, and the small regions stay visible at the top of each bar.
+
+----------------------------------------
+Lab01_11_task1_8_scatter_power_confidence:
+----------------------------------------
+TASK 1.8. A scatter plot of mean radiative power against mean confidence. The cloud is wide and flat with no slope, and the very high power values occur at all confidence levels, so there is no usable correlation between the two variables.
+
+----------------------------------------
+Lab01_12_task1_9_folium_map:
+----------------------------------------
+TASK 1.9. A folium map centred on Australia at zoom level 4 with a circle marker for each of the seven regions, using the latitude and longitude table built in the previous cell. Each marker carries the region code as a popup, and the picture matches the pie chart: the markers in the north and west are the ones with the most pixels behind them.

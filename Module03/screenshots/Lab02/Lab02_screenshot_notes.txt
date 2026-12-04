@@ -1,0 +1,140 @@
+--------------------------------------------------------------------------------
+Lab02_01_import_libraries:
+--------------------------------------------------------------------------------
+The lab starts by importing pandas and folium and printing a confirmation line.
+Unlike the earlier labs nothing is drawn yet, because every figure in this lab is
+an interactive map. The dataset descriptions above explain where the two tables
+used later come from.
+
+--------------------------------------------------------------------------------
+Lab02_02_folium_world_map:
+--------------------------------------------------------------------------------
+The simplest map needs no arguments at all. Folium returns a leaflet map with a
+default centre and zoom, and the notebook renders it inside the output area. The
+tiles are street level, which is why the first view is close to a region rather
+than the whole world.
+
+--------------------------------------------------------------------------------
+Lab02_03_map_canada_zoom_4:
+--------------------------------------------------------------------------------
+Two parameters are added: the centre of the map as a latitude and longitude pair,
+and the starting zoom. At level four the whole country fits in the frame with the
+neighbouring parts of the United States visible. The zoom control in the corner is
+part of the map, not the notebook.
+
+--------------------------------------------------------------------------------
+Lab02_04_map_canada_zoom_8:
+--------------------------------------------------------------------------------
+The same centre is used with a higher zoom level. The frame now covers a much
+smaller area, and more detail appears, including smaller place names and finer
+coastlines. Comparing the two figures is the point of the exercise.
+
+--------------------------------------------------------------------------------
+Lab02_05_exercise_map_mexico:
+--------------------------------------------------------------------------------
+The exercise repeats the call for Mexico, using the coordinates of the country
+centre and the same zoom level as the first Canadian map. Only the location
+changes, so the frame now sits over a different continent at roughly the same
+scale.
+
+--------------------------------------------------------------------------------
+Lab02_06_tiles_dark_matter:
+--------------------------------------------------------------------------------
+The tiles parameter changes the whole background. The style used here is a
+high-contrast dark canvas, which suits overlaying data later because the base map
+stays quiet. The comment in the cell records that an equivalent key-free provider
+is used, since the original CartoDB tiles now require an API key.
+
+--------------------------------------------------------------------------------
+Lab02_07_tiles_positron:
+--------------------------------------------------------------------------------
+The second style is a light canvas with minimal labelling. The same centre and
+zoom are kept so that only the styling differs. Placing the dark and the light
+version next to each other shows how much the background contributes to the
+legibility of anything drawn on top.
+
+--------------------------------------------------------------------------------
+Lab02_08_exercise_mexico_positron:
+--------------------------------------------------------------------------------
+The exercise combines the two earlier steps: the coordinates of Mexico with the
+light tiles at a higher zoom. The result is a clean map with almost no colour,
+which is what the question asked for. Two lines are enough because the parameters
+are independent.
+
+--------------------------------------------------------------------------------
+Lab02_09_incidents_data:
+--------------------------------------------------------------------------------
+The second dataset holds police incidents for one year in San Francisco. Its shape
+shows a very large number of records, so the table is cut down to the first
+hundred rows before plotting. Every point on the later maps comes from that
+subset, which keeps the browser responsive.
+
+--------------------------------------------------------------------------------
+Lab02_10_map_san_francisco:
+--------------------------------------------------------------------------------
+A map is created over the city at a street level zoom, using the latitude and
+longitude constants defined just above. This is the empty canvas that the markers
+are added to in the next steps. Nothing is superimposed yet.
+
+--------------------------------------------------------------------------------
+Lab02_11_markers_feature_group:
+--------------------------------------------------------------------------------
+Each row of the table becomes a circle marker. The markers are collected into a
+feature group first and the group is added to the map afterwards, which is the way
+folium expects many similar shapes to be handled. The circles are filled with
+partial transparency so overlapping incidents remain visible.
+
+--------------------------------------------------------------------------------
+Lab02_12_markers_with_popup:
+--------------------------------------------------------------------------------
+A second set of markers is added on top of the circles, this time carrying the
+crime category as a popup. Hovering or clicking a point now reveals what happened
+there. The map becomes crowded at this level of detail, which is the problem the
+next two steps address.
+
+--------------------------------------------------------------------------------
+Lab02_13_marker_cluster_part_1:
+--------------------------------------------------------------------------------
+The simpler remedy is applied first: the extra markers are removed and the popup
+is attached to the circle itself. One marker per incident remains, and the
+category is available without a second layer. The map is still dense but no longer
+double-drawn.
+
+--------------------------------------------------------------------------------
+Lab02_13_marker_cluster_part_2:
+--------------------------------------------------------------------------------
+The second remedy groups the points instead. A marker cluster layer is created and
+every point is added to it; the layer then shows one bubble with a count, which
+splits into smaller clusters as the viewer zooms in. This is the version that
+stays readable at every scale.
+
+--------------------------------------------------------------------------------
+Lab02_14_choropleth_data:
+--------------------------------------------------------------------------------
+The choropleth section switches back to the immigration table. It is read again
+from the course address, and the first rows and the shape are checked. The country
+column stays a column here, because the choropleth call needs to read it by name.
+
+--------------------------------------------------------------------------------
+Lab02_15_choropleth_world_map:
+--------------------------------------------------------------------------------
+A world map is created at a low zoom, and a choropleth layer is added to it with
+the country totals. Each country is shaded according to its value, and a colour
+bar explains the scale. The darkest countries are the largest sources of
+immigrants over the whole period, which is the reading the lesson states
+afterwards.
+
+--------------------------------------------------------------------------------
+Lab02_16_completion:
+--------------------------------------------------------------------------------
+The lab ends after three uses of the same library: plain maps, maps with
+superimposed points, and a map whose areas are shaded by a value. All three are
+interactive, which is why the notebook stores them as maps rather than as images.
+
+--------------------------------------------------------------------------------
+17 images, covering the whole notebook from the title cell to the closing remark.
+The lab repeats one small set of parameters until the map says what is needed:
+where to centre it, how far to zoom, which tiles to use, what to draw on top. The
+choropleth at the end is the same machinery with the country outlines doing the
+work instead of individual points.
+--------------------------------------------------------------------------------

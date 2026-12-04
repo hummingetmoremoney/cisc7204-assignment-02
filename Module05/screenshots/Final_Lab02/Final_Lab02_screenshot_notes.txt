@@ -1,0 +1,14 @@
+----------------------------------------
+Final_Lab02_00_theia_run:
+----------------------------------------
+The Eclipse Theia window with the final project open. The editor shows DV0101EN-Final-Assign-Part-2-Questions.py, with the dropdown options and the month order list at the top, and the integrated terminal reports the dashboard running on 8050 after python DV0101EN-Final-Assign-Part-2-Questions.py.
+
+----------------------------------------
+Final_Lab02_01_recession_report:
+----------------------------------------
+Recession Period Statistics selected, which greys out the year dropdown as the requirement asks. The four charts are laid out two by two: average sales per recession year, average vehicles sold by vehicle type, the expenditure share by vehicle type, and the unemployment rate against sales by vehicle type.
+
+----------------------------------------
+Final_Lab02_02_yearly_report:
+----------------------------------------
+Yearly Statistics with 2019 chosen in the second dropdown. The same grid now holds the yearly sales for the whole period, the total monthly sales of 2019 from January to December, the average vehicles sold by type in that year, and the advertising expenditure per type. The month axis is in calendar order.

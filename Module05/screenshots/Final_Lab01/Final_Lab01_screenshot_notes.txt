@@ -1,0 +1,79 @@
+----------------------------------------
+Lab01_01_import_and_load_data_part_1:
+----------------------------------------
+The opening of the Moodle notebook, unchanged: title, objectives, the library list and the setup cell, whose install lines are kept as comments because pandas, numpy, seaborn and folium are already in the environment.
+
+----------------------------------------
+Lab01_01_import_and_load_data_part_2:
+----------------------------------------
+The import cell with the plotting libraries and the data cell written by the course: the csv is fetched with requests and read into a dataframe, then the first rows are printed. The last cell of the block shows df.describe, so the scale of the sales, GDP and advertising columns is visible before plotting anything.
+
+----------------------------------------
+Lab01_02_inspect_data:
+----------------------------------------
+The column list on its own. The names used by the nine tasks are all here: Year, Month, Recession, Automobile_Sales, GDP, unemployment_rate, Price, Advertising_Expenditure and Vehicle_Type.
+
+----------------------------------------
+Lab01_03_task1_1_line_yearly_sales:
+----------------------------------------
+TASK 1.1. Sales are grouped by year and averaged, then drawn as a pandas line plot. The curve shows deep troughs but the years are crowded on the x axis, which is what the next cell fixes.
+
+----------------------------------------
+Lab01_04_task1_1_ticks_recession:
+----------------------------------------
+TASK 1.1 continued, following the second question of the task: every year from 1980 to 2023 is now a tick, rotated seventy five degrees, and two of the troughs are labelled with text. The falls line up with the recession years given in the brief.
+
+----------------------------------------
+Lab01_05_task1_2_advertising_vs_sales:
+----------------------------------------
+TASK 1.2, built the way the hint describes: non-recession rows only, grouped by year with the mean of both columns, then two seaborn lines on the same axes, solid green with circles for sales and dashed blue with squares for the budget. The correlation is printed above the chart, -0.069, and the answer under the question reads the flat blue line against the swinging green one.
+
+----------------------------------------
+Lab01_06_task1_3_recession_vs_non:
+----------------------------------------
+TASK 1.3, first chart. Average sales for recession months and non-recession months side by side. The recession bar is clearly lower, which sets the baseline for the comparison by vehicle type in the next cell.
+
+----------------------------------------
+Lab01_07_task1_3_vehicle_type:
+----------------------------------------
+TASK 1.3, second chart and the written answer. The same comparison broken down by vehicle type, with recession on the x axis and the five types as colours. Every type loses volume, and the expensive ones lose proportionally more; the small family car and the super mini hold up best.
+
+----------------------------------------
+Lab01_08_task1_4_gdp_subplots:
+----------------------------------------
+TASK 1.4. Two line plots built with add_subplot: GDP over the recession years on the left, over the normal years on the right. The left panel stays in a narrow band and never reaches the values at the right, which is the comparison the task asks for.
+
+----------------------------------------
+Lab01_09_task1_5_bubble_seasonality:
+----------------------------------------
+TASK 1.5. A seaborn scatter plot of non-recession months with the seasonality weight as the bubble size, titled as required. Large and small bubbles appear in every month, so seasonality does not explain the differences in sales by itself.
+
+----------------------------------------
+Lab01_10_task1_6_scatter_confidence:
+----------------------------------------
+TASK 1.6, first scatter. Consumer confidence against sales during recessions. The points form a wide cloud rather than a line, so confidence alone does not determine how many cars are sold.
+
+----------------------------------------
+Lab01_11_task1_6_scatter_price:
+----------------------------------------
+TASK 1.6, second scatter, the one the next question asks for: vehicle price against sales during recessions. High and low prices both appear at high and low sales, so there is no clear relation in this dataset.
+
+----------------------------------------
+Lab01_12_task1_7_pie_ad_expenditure:
+----------------------------------------
+TASK 1.7. Total advertising expenditure split between recession and non-recession months, with the answer written under it. The non-recession slice is larger, but less so than the number of months would suggest, so the company spends relatively more per month while the economy is in recession.
+
+----------------------------------------
+Lab01_13_task1_8_pie_vehicle_type:
+----------------------------------------
+TASK 1.8. Advertising expenditure during recessions broken down by vehicle type. The cheaper models take most of the budget and the sports car slice is the smallest, which matches the sales pattern from task 1.3.
+
+----------------------------------------
+Lab01_14_task1_9_unemployment_line:
+----------------------------------------
+TASK 1.9. A seaborn line plot with unemployment rate on the x axis, sales on the y axis and one line per vehicle type, recession months only, followed by the written answer. Sales fall as unemployment rises, and the sports line sits far below the others and drops steeply at the right hand end.
+
+----------------------------------------
+Lab01_15_optional_map_by_state:
+----------------------------------------
+OPTIONAL TASK 1.10. The geojson is downloaded with requests instead of pyodide, then a folium choropleth shades the four states that appear in the City column by their total recession sales. California is the darkest and New York the lightest of the four.

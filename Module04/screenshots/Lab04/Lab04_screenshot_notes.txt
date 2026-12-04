@@ -1,0 +1,37 @@
+-------------------------------------------------------------------------------
+Lab04_00_theia_run:
+--------------------------------------------------------------------------------
+The Eclipse Theia window with the lab04 project open. The editor shows
+flight_delay.py, from the imports down to the layout with the five graph
+components, and the terminal reports the dashboard running on port 8050. The
+five charts in the next screenshots come from this process.
+
+--------------------------------------------------------------------------------
+Lab04_01_year_2010:
+--------------------------------------------------------------------------------
+The dashboard holds five line charts arranged in three rows. The first two rows
+put two charts side by side and the last one takes a wider single panel. All five
+start empty and are filled by one callback that returns a list of figures, so the
+page shows a whole year of delays for the default year as soon as it loads.
+
+--------------------------------------------------------------------------------
+Lab04_02_year_2018:
+--------------------------------------------------------------------------------
+A later year is typed in and the five panels change together. The carriers that
+appear in the legends are different, and so are the levels of delay. Because one
+callback drives five outputs, the panels cannot drift out of step with each other,
+which is the reason the outputs are declared in a single list.
+
+--------------------------------------------------------------------------------
+Lab04_03_exercise_flight_details:
+--------------------------------------------------------------------------------
+The exercise keeps the whole dashboard and only renames the heading and lowers its
+font size. The rest of the file is copied unchanged, which shows how much of a Dash
+application is layout and how little of it is the title. The five charts behave
+exactly as before.
+
+--------------------------------------------------------------------------------
+3 images. The lab is the same callback idea as the previous one, repeated five
+times over. What it adds is structure: a helper that computes the five tables once,
+and a layout that decides how the results are arranged before any data is seen.
+--------------------------------------------------------------------------------

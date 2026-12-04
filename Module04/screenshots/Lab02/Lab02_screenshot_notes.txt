@@ -1,0 +1,28 @@
+-------------------------------------------------------------------------------
+Lab02_00_theia_run:
+--------------------------------------------------------------------------------
+The Eclipse Theia window with the lab02 project open. The editor shows
+dash_basics.py, and the integrated terminal at the bottom has just run the script:
+the last lines report Dash serving the application on port 8050. This is the
+environment the lab asks for, with the code and the running process in one place.
+
+--------------------------------------------------------------------------------
+Lab02_01_dash_basics:
+--------------------------------------------------------------------------------
+The dashboard is built from three components: a heading, a paragraph and one
+graph. The heading carries the title and its styling, the paragraph explains what
+the chart shows, and the graph holds a pie of distance groups taken from a sample
+of the flight data. The whole page is a single division that contains them.
+--------------------------------------------------------------------------------
+Lab02_02_exercise_title:
+--------------------------------------------------------------------------------
+The exercise changes the heading text and raises its font size. Nothing else in
+the layout is touched, so the figure and the description stay where they were. The
+two screenshots sit side by side as proof that the title is the only thing that
+moved.
+
+--------------------------------------------------------------------------------
+2 images. The lab is short on purpose: it is the smallest possible Dash
+application, and the point is that a layout is just a tree of components. Every
+later dashboard in this module is the same tree with more branches.
+--------------------------------------------------------------------------------

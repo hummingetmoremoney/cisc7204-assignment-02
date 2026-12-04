@@ -1,0 +1,150 @@
+--------------------------------------------------------------------------------
+Lab01_01_import_and_load_data_part_1:
+--------------------------------------------------------------------------------
+This screenshot opens the lab and loads the cleaned immigration table. Matplotlib
+is imported together with pandas and numpy, the version is printed, and the csv
+is read directly from the course address. The shape printed at the end confirms
+that every source country occupies one row of the table.
+
+--------------------------------------------------------------------------------
+Lab01_01_import_and_load_data_part_2:
+--------------------------------------------------------------------------------
+Putting the country name on the index reduces the table by one column, because
+that column now labels the rows instead of being data. The last cell builds the
+list of year labels that every later plot selects from. Keeping the years as text
+matters later, when they are passed as column names.
+
+--------------------------------------------------------------------------------
+Lab01_02_area_plot_basic:
+--------------------------------------------------------------------------------
+The five largest source countries are taken from the sorted total column and
+turned into one row per year. The area plot then fills the space below each line.
+Stacking is switched off here, so the five countries are read side by side rather
+than added on top of one another.
+
+--------------------------------------------------------------------------------
+Lab01_03_area_alpha:
+--------------------------------------------------------------------------------
+The same unstacked area plot is redrawn with a lower transparency. Overlapping
+bands hide whichever series sits underneath, and a lighter fill lets the lines
+show through. This is a change of appearance only; the numbers behind the figure
+are untouched.
+
+--------------------------------------------------------------------------------
+Lab01_04_artist_layer:
+--------------------------------------------------------------------------------
+The lab contrasts the two ways of building a figure. The scripting style adds a
+title after the plot through pyplot, while the artist style keeps the axes in a
+variable and calls the same methods with a set prefix. Both give the same picture;
+the second matters later, when several plots share one figure.
+
+--------------------------------------------------------------------------------
+Lab01_05_exercise_stacked_least5:
+--------------------------------------------------------------------------------
+The exercise turns to the other end of the ranking. Because the table is already
+sorted by total in descending order, the last five rows are the smallest
+contributors. A stacked area plot is asked for here, so the bands add up to a
+running total instead of being compared directly.
+
+--------------------------------------------------------------------------------
+Lab01_06_exercise_unstacked_least5:
+--------------------------------------------------------------------------------
+The same five countries are drawn again, this time through the axes object and
+without stacking. Title and both labels are set with the set prefix, which is the
+whole point of the exercise. These five series are small enough that the
+unstacked view still shows their individual shapes.
+
+--------------------------------------------------------------------------------
+Lab01_07_histogram_2013:
+--------------------------------------------------------------------------------
+A histogram answers a different question from the area plot: not how one country
+changes over time, but how all countries sit within a single year. Numpy returns
+the bin edges and the counts before anything is drawn, and the same edges are
+then passed as tick positions so that the labels line up with the bars.
+
+--------------------------------------------------------------------------------
+Lab01_08_histogram_multi_fix:
+--------------------------------------------------------------------------------
+Three countries are selected together, and the first attempt produces a figure
+that reads the table the wrong way round. pandas puts the index on the horizontal
+axis, so the years become the quantities being counted. Transposing first turns
+each year into a row, which is the layout a histogram expects.
+
+--------------------------------------------------------------------------------
+Lab01_09_histogram_styled:
+--------------------------------------------------------------------------------
+The corrected histogram is redrawn with a larger bin count and partial
+transparency, so the three countries can be compared where they overlap. The bin
+edges are recomputed for the new bin count, otherwise the tick labels would no
+longer line up with the bars. Three named colours separate the series.
+
+--------------------------------------------------------------------------------
+Lab01_10_histogram_stacked:
+--------------------------------------------------------------------------------
+Stacking is switched on so that each bin shows the combined count rather than
+three bars standing side by side. A small buffer is added to both ends of the
+horizontal axis, because the default limits leave a visible gap beside the first
+and last bin.
+
+--------------------------------------------------------------------------------
+Lab01_11_exercise_histogram_greece:
+--------------------------------------------------------------------------------
+The exercise repeats the procedure on another set of three countries. The steps
+are the same: select the rows, transpose, then compute the bin edges before
+plotting. Transparency is set lower than before, which suits three distributions
+that overlap heavily in the lower range.
+
+--------------------------------------------------------------------------------
+Lab01_12_bar_iceland:
+--------------------------------------------------------------------------------
+Attention moves from distributions to single values. The row for Iceland is taken
+as a series and drawn as a vertical bar chart with one bar per year. A bar chart
+fits here because the years are separate categories and the height of each bar is
+the quantity under comparison.
+
+--------------------------------------------------------------------------------
+Lab01_13_bar_annotate_arrow:
+--------------------------------------------------------------------------------
+The year labels are rotated so they no longer collide, and an arrow is added to
+mark the rise after the financial crisis. The arrow is placed in data
+coordinates, so the two numbers given to it refer to a year and an immigrant
+count rather than to positions on the screen.
+
+--------------------------------------------------------------------------------
+Lab01_14_bar_annotate_text:
+--------------------------------------------------------------------------------
+A short label is written along the same arrow, so the reader does not have to
+guess what the pointer means. The angle was chosen by eye to sit beside the shaft.
+The figure now carries its own explanation and needs no caption underneath.
+
+--------------------------------------------------------------------------------
+Lab01_15_barh_top15_data:
+--------------------------------------------------------------------------------
+The question asks for a horizontal comparison of the fifteen largest contributors.
+Sorting in ascending order and taking the last rows leaves the biggest country at
+the top of the chart. Only the total column is kept, because a horizontal bar
+chart needs one number per country.
+
+--------------------------------------------------------------------------------
+Lab01_16_barh_top15_plot:
+--------------------------------------------------------------------------------
+The totals are drawn on a tall canvas, which gives the long country names room on
+the vertical axis. A loop writes each value inside its bar. The text is placed a
+fixed distance back from the end of the bar, so the label stays on the bar
+whatever its length.
+
+--------------------------------------------------------------------------------
+Lab01_17_completion:
+--------------------------------------------------------------------------------
+The lab ends after three chart families have been built and adjusted. Area plots
+show totals over time, histograms show how values are spread, and bar charts
+compare single quantities. One table supports all three, and only the question
+decides which of them is used.
+
+--------------------------------------------------------------------------------
+18 images, covering the whole notebook from the title cell to the closing remark.
+The lab is about choosing the right shape for the question. The same numbers
+produce a very different reading as an area plot, a histogram or a bar chart, and
+most of the work went into the small settings that decide whether a figure can be
+read without its code.
+--------------------------------------------------------------------------------

@@ -1,0 +1,186 @@
+--------------------------------------------------------------------------------
+Lab01_01_import_and_load_data_part_1:
+--------------------------------------------------------------------------------
+The lab opens by importing matplotlib, pandas, seaborn and the word cloud package,
+and printing the version of each. The cleaned immigration table is then read from
+the course address. Printing the first rows checks that the columns arrived with
+their names intact before anything is drawn.
+
+--------------------------------------------------------------------------------
+Lab01_01_import_and_load_data_part_2:
+--------------------------------------------------------------------------------
+The shape confirms one row per source country. The country column is moved onto
+the index so a single country can be picked by name, which is what the waffle
+section does with Denmark, Norway and Sweden. No figure is produced in this part.
+
+--------------------------------------------------------------------------------
+Lab01_02_waffle_steps_1_to_4:
+--------------------------------------------------------------------------------
+The waffle chart is built by hand in four steps. The shares of the three
+countries are computed first, then the grid size is fixed at forty columns by ten
+rows, which gives four hundred cells. Each share is turned into a number of
+tiles, and a matrix is filled column by column with the category index.
+
+--------------------------------------------------------------------------------
+Lab01_03_waffle_steps_5_to_7_part_1:
+--------------------------------------------------------------------------------
+The matrix is turned into an image with matshow, which is the quickest way to show
+a grid of numbers. The second version adds white gridlines at every cell boundary,
+which is what makes the blocks of colour read as separate tiles rather than as
+one continuous field.
+
+--------------------------------------------------------------------------------
+Lab01_03_waffle_steps_5_to_7_part_2:
+--------------------------------------------------------------------------------
+The last step adds a legend. Each patch takes its colour from the cumulative total
+of the categories, so the legend colours match the blocks in the chart exactly.
+The countries and their totals are written into the labels, which removes the need
+for a separate caption.
+
+--------------------------------------------------------------------------------
+Lab01_04_waffle_function:
+--------------------------------------------------------------------------------
+The seven steps are wrapped into one function, so the same chart can be produced
+for any three categories. Calling it prints how many tiles each category received
+and then draws the figure. The printed numbers match what the matrix showed
+earlier, which is the check that the function behaves like the manual version.
+
+--------------------------------------------------------------------------------
+Lab01_05_waffle_with_pywaffle:
+--------------------------------------------------------------------------------
+The same chart is rebuilt with the pywaffle package, which needs a single call
+instead of a function. The figure class is passed to plt.figure, the values come
+from the total column, and the legend labels are built with a list comprehension.
+The result is nearly identical to the hand-built chart.
+
+--------------------------------------------------------------------------------
+Lab01_06_exercise_waffle_china_india:
+--------------------------------------------------------------------------------
+The exercise asks for the same chart for China and India. Only the dataframe and
+the number of legend columns change; the rest of the call is copied. Two slices
+against a grid of six hundred cells give a visual comparison of how much larger
+the two countries are than the three northern European ones.
+
+--------------------------------------------------------------------------------
+Lab01_07_wordcloud_basic:
+--------------------------------------------------------------------------------
+Attention turns to text. The first word cloud is generated from the whole novel
+with no settings at all, and then redrawn on a much taller canvas. The second
+figure is what makes the smaller words readable, since the default size squeezes
+most of them into a few pixels.
+
+--------------------------------------------------------------------------------
+Lab01_08_wordcloud_remove_said:
+--------------------------------------------------------------------------------
+One word is added to the stopword set and the cloud is regenerated. The word that
+was most prominent was a neutral verb that carries no information about the story,
+so removing it changes which content words become visible. Nothing else about the
+figure is altered.
+
+--------------------------------------------------------------------------------
+Lab01_09_wordcloud_mask_part_1:
+--------------------------------------------------------------------------------
+A mask image is downloaded and converted into a numeric array. Displaying the mask
+first shows the shape the words will later fill. The array holds the brightness of
+each pixel, and the word cloud treats the dark areas as forbidden and the light
+areas as available space.
+
+--------------------------------------------------------------------------------
+Lab01_09_wordcloud_mask_part_2:
+--------------------------------------------------------------------------------
+The word cloud is regenerated with the mask, a white background and a limit on the
+number of words. The outline of the two figures is now visible in the arrangement
+of the words. This is the same text as before, so any difference comes only from
+the shape constraint.
+
+--------------------------------------------------------------------------------
+Lab01_10_wordcloud_country_text:
+--------------------------------------------------------------------------------
+The immigration table has no text, so a text is made from it. The total of all
+years is computed first, then each single word country name is repeated in
+proportion to its share of that total. The resulting string is turned into a word
+cloud, and the size of each name reflects how many immigrants came from there.
+
+--------------------------------------------------------------------------------
+Lab01_11_seaborn_countplot:
+--------------------------------------------------------------------------------
+Seaborn is introduced through a count plot, which counts how many countries fall
+into each continent. It is the categorical equivalent of a histogram, and it needs
+only the column name and the table. The first version is left plain so that the
+problem with the long labels is visible.
+
+--------------------------------------------------------------------------------
+Lab01_12_seaborn_countplot_labels:
+--------------------------------------------------------------------------------
+Two continent names are replaced with shorter versions before the plot is drawn
+again on a wider canvas. The counts are unchanged; only the labels and the figure
+size differ. This is enough to make the axis readable without rotating the text.
+
+--------------------------------------------------------------------------------
+Lab01_13_seaborn_barplot:
+--------------------------------------------------------------------------------
+A bar plot is drawn with the continent on one axis and the total on the other.
+Seaborn groups the rows by continent and plots the mean, so the bars are averages
+of country totals rather than sums. The groupby call in the next cell reproduces
+those averages, which is how the height of each bar can be checked.
+
+--------------------------------------------------------------------------------
+Lab01_14_regplot_basic:
+--------------------------------------------------------------------------------
+A small table of yearly totals is built, and a regression plot is drawn from it.
+The function adds both the points and a fitted line with a confidence band in one
+call, which is the comparison with the manual fit from the earlier module. The
+second version simply changes the colour.
+
+--------------------------------------------------------------------------------
+Lab01_15_regplot_marker:
+--------------------------------------------------------------------------------
+The marker shape is changed to a plus sign, and the figure is then enlarged. The
+plus marks are easier to read than filled circles when many points fall along the
+same line. The fitted line and its band are unaffected by this setting.
+
+--------------------------------------------------------------------------------
+Lab01_16_regplot_size_and_title_part_1:
+--------------------------------------------------------------------------------
+The figure is widened, the markers are enlarged to match the new canvas, and the
+axes are given proper labels and a title. Marker size is passed through a
+dictionary rather than as a direct argument, which is how seaborn forwards extra
+settings to the underlying matplotlib call.
+
+--------------------------------------------------------------------------------
+Lab01_16_regplot_size_and_title_part_2:
+--------------------------------------------------------------------------------
+The font scale is raised so that the tick labels, the axis labels and the title
+all grow together. Setting the scale once is more reliable than adjusting each
+element separately, and it keeps the relative sizes consistent with the figure.
+
+--------------------------------------------------------------------------------
+Lab01_17_regplot_styles:
+--------------------------------------------------------------------------------
+The grey background is replaced twice. The first change removes the background
+fill altogether, and the second adds a white background with light gridlines. The
+data and the fitted line stay the same; only the frame around them changes.
+
+--------------------------------------------------------------------------------
+Lab01_18_exercise_regplot_denmark_norway_sweden:
+--------------------------------------------------------------------------------
+The exercise applies the same method to three countries instead of the national
+total. Their yearly counts are summed into one column, the year is converted to a
+number, and the plot is drawn on a wide white canvas with large markers. The
+slope is much flatter than the one for the whole country.
+
+--------------------------------------------------------------------------------
+Lab01_19_completion:
+--------------------------------------------------------------------------------
+The lab ends after three quite different tools have been used. Waffle charts show
+parts of a whole as a grid of cells, word clouds size words by frequency, and
+regression plots show a trend with its fit. Each is a case where a standard chart
+would hide the point.
+
+--------------------------------------------------------------------------------
+23 images, covering the whole notebook from the title cell to the closing remark.
+The lab is about choosing a representation that matches the question. The waffle
+chart had to be assembled from a matrix by hand before a package could produce the
+same thing in one call, and that construction is what makes the later one-line
+version readable rather than magical.
+--------------------------------------------------------------------------------

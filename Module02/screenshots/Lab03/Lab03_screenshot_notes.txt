@@ -1,0 +1,162 @@
+--------------------------------------------------------------------------------
+Lab03_01_import_and_load_data_part_1:
+--------------------------------------------------------------------------------
+This lab builds every chart through the axes object rather than through pandas
+plotting. Matplotlib is imported first and its version printed, then the csv is
+fetched with a plain request and read from memory. Nothing is drawn in this part;
+it only puts the table in place.
+
+--------------------------------------------------------------------------------
+Lab03_01_import_and_load_data_part_2:
+--------------------------------------------------------------------------------
+The first rows and the shape confirm the table arrived intact. The country column
+is moved onto the index, which changes the reported number of columns. The last
+cell prepares the year labels used by all the selections that follow.
+
+--------------------------------------------------------------------------------
+Lab03_02_line_basic:
+--------------------------------------------------------------------------------
+A single series is built by adding up every country for each year. Passing that
+series to the axes plot call draws one line with no styling at all. The shape of
+the line is the whole message at this stage, and the axis labels are the only
+thing added.
+
+--------------------------------------------------------------------------------
+Lab03_03_line_int_index:
+--------------------------------------------------------------------------------
+The years were stored as text, so the axis could not place them at their real
+positions. Converting the index to numbers fixes the spacing, and the curve now
+compresses and stretches correctly across the period. The figure looks similar,
+but the horizontal axis now means what it says.
+
+--------------------------------------------------------------------------------
+Lab03_04_line_customized:
+--------------------------------------------------------------------------------
+The same line is redrawn with square markers, a dotted style and a green colour.
+Markers matter here because there is one value per year, and they show where the
+actual observations sit. A legend is added so the single line is named.
+
+--------------------------------------------------------------------------------
+Lab03_05_line_grid_legend_xlim:
+--------------------------------------------------------------------------------
+A background grid is switched on to make the height of each point easier to read,
+and the horizontal limits are widened slightly so the line does not touch the
+frame. The legend call and the grid call are shown alongside the axes versions in
+the comments.
+
+--------------------------------------------------------------------------------
+Lab03_06_line_haiti:
+--------------------------------------------------------------------------------
+The Haiti case is handled through a filter rather than a row lookup. The country
+is brought back out of the index into a column, the matching row is kept, and the
+year columns are transposed so the result is a series. Converting the index lets
+the annotation in the next step use a year directly.
+
+--------------------------------------------------------------------------------
+Lab03_07_line_haiti_annotate:
+--------------------------------------------------------------------------------
+A text label is pinned to a point on the curve with the annotate method on the
+axes. The coordinates are given as a year and a count, so the note stays with the
+data if the limits change. The label marks the sharp rise in the final years.
+
+--------------------------------------------------------------------------------
+Lab03_08_scatter:
+--------------------------------------------------------------------------------
+Two versions of the same scatter are drawn. The first passes the year labels as
+text, which turns the horizontal axis into a list of categories; the second passes
+the numeric index and restores a real scale. Seeing both makes clear that the
+values are identical and only the axis treatment differs.
+
+--------------------------------------------------------------------------------
+Lab03_09_bar_top5:
+--------------------------------------------------------------------------------
+The five largest countries are taken from the sorted table, and the label list is
+edited because one country name is too long for the axis. The bar call receives
+the labels and the totals as two separate arguments. This is the pattern every
+other bar chart in the lab follows.
+
+--------------------------------------------------------------------------------
+Lab03_10_exercise_bar_least5:
+--------------------------------------------------------------------------------
+The exercise asks for the opposite end of the ranking. Sorting in ascending order
+and keeping the first rows gives the five smallest contributors. The same bar call
+is reused, so only the sorting direction and the labels change between the two
+figures.
+
+--------------------------------------------------------------------------------
+Lab03_11_histogram_basic:
+--------------------------------------------------------------------------------
+The histogram is built on the 2013 column after grouping by country. The first
+attempt leaves the tick marks away from the bar edges, because the default tick
+positions do not fall on the bin boundaries. Reading the returned bins and setting
+them as ticks lines the labels up with the bars.
+
+--------------------------------------------------------------------------------
+Lab03_12_histogram_multi:
+--------------------------------------------------------------------------------
+Three countries are selected and transposed so that each bar group counts years
+rather than countries. The hist call receives the whole frame and draws one set of
+bars per column. The legend names the three series in the order they were passed.
+
+--------------------------------------------------------------------------------
+Lab03_13_exercise_histogram_china_india:
+--------------------------------------------------------------------------------
+The exercise narrows both the countries and the period. Only the years from 2000
+onward are kept, which shortens every series and changes the shape of the
+distribution. China and India are still read on the same bins so the two can be
+compared directly.
+
+--------------------------------------------------------------------------------
+Lab03_14_pie_years:
+--------------------------------------------------------------------------------
+A pie chart is built from the first five yearly totals. The slices are named after
+the years, given a fixed colour list, labelled with percentages, and one slice is
+pulled out slightly to draw attention to it. The aspect ratio is fixed so the pie
+stays circular.
+
+--------------------------------------------------------------------------------
+Lab03_15_exercise_pie_continent:
+--------------------------------------------------------------------------------
+The exercise groups the totals by continent first, then passes that column to the
+pie call. Two long continent names are shortened so the legend stays readable, and
+the legend is placed outside the pie because six labels do not fit inside it. The
+percentages are pushed outward to avoid the slices.
+
+--------------------------------------------------------------------------------
+Lab03_16_subplots_shared_axis:
+--------------------------------------------------------------------------------
+One figure is divided into two panels that share the vertical axis, since both
+show the same quantity. A line plot fills the left panel and a scatter the right.
+A single title is placed over the whole figure, and tight layout keeps the panels
+from colliding.
+
+--------------------------------------------------------------------------------
+Lab03_17_subplots_add_subplot:
+--------------------------------------------------------------------------------
+The same idea is built with add_subplot instead of subplots. The second panel uses
+a horizontal bar call rather than a scatter, which shows that any axes level
+method can be placed in a panel. The panel positions are given as three numbers.
+
+--------------------------------------------------------------------------------
+Lab03_18_exercise_subplots_2x2:
+--------------------------------------------------------------------------------
+Four of the charts built earlier are placed in a two by two grid: a line, a
+scatter, a histogram and a pie. Each panel gets its own title, and the colour lists
+are passed again where the pie needs them. The figure works as a summary of the
+whole lab in one view.
+
+--------------------------------------------------------------------------------
+Lab03_19_completion:
+--------------------------------------------------------------------------------
+The lab closes after every chart type has been built twice, once through pandas
+and once through the axes object directly. The direct calls expose the parameters
+that pandas hides. Everything later in the assignment assumes this level of
+control over a figure.
+
+--------------------------------------------------------------------------------
+20 images, covering the whole notebook from the title cell to the closing remark.
+The lab repeats the chart types from the two earlier labs without pandas plotting,
+so the same results are reached through explicit axes calls. The last figure puts
+four of them together, which shows that a dashboard is only these panels arranged
+with intent.
+--------------------------------------------------------------------------------

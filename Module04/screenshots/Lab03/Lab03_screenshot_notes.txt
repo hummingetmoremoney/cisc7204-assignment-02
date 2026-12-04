@@ -1,0 +1,47 @@
+-------------------------------------------------------------------------------
+Lab03_00_theia_run:
+--------------------------------------------------------------------------------
+The Eclipse Theia window with the lab03 project open. The editor shows
+dash_interactivity.py with the layout and the callback, and the terminal has run
+the script: the application is reported as running on port 8050. The code that
+produces the dashboard and the process that serves it sit in the same window.
+
+--------------------------------------------------------------------------------
+Lab03_01_year_2010:
+--------------------------------------------------------------------------------
+The page opens with a heading, a box for the year and an empty graph. The graph has
+an id but no figure, because the figure is produced by the callback. Once the page
+loads, the callback runs with the default year and the line appears, so the first
+view already shows a filled chart.
+
+--------------------------------------------------------------------------------
+Lab03_02_year_2018:
+--------------------------------------------------------------------------------
+The year in the input box is changed and the line redrawn without reloading the
+page. The shape of the curve is different from the default year, which is the
+evidence that the callback ran and rebuilt the figure from the new slice. Month on
+the horizontal axis and the average arrival delay on the vertical one are
+unchanged.
+
+--------------------------------------------------------------------------------
+Lab03_03_exercise_bar_year_2010:
+--------------------------------------------------------------------------------
+The exercise asks for a bar chart instead of a line. The layout is the same shape,
+with the year box and a graph that starts empty. The callback groups the rows by
+destination state and reporting airline before plotting, so each bar is split by
+carrier and the height is the total number of flights.
+
+--------------------------------------------------------------------------------
+Lab03_04_exercise_bar_year_2018:
+--------------------------------------------------------------------------------
+The same dashboard with a later year typed in. Both the set of states and the
+height of the bars change, and the colours move to the carriers that were active
+in that year. The page itself did not reload, which is what separates this lab from
+the one before it.
+
+--------------------------------------------------------------------------------
+4 images. The lab adds one thing to the previous dashboard: a component whose value
+feeds a function. Once that link exists, the page stops being a picture and
+becomes a small program, and every later dashboard is the same idea with more
+outputs.
+--------------------------------------------------------------------------------

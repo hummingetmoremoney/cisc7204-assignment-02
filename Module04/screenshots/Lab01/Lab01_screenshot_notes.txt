@@ -1,0 +1,142 @@
+--------------------------------------------------------------------------------
+Lab01_01_import_libraries:
+--------------------------------------------------------------------------------
+The notebook starts by importing pandas, plotly express, plotly graph objects and
+numpy. Nothing is drawn yet. The two plotly modules are imported side by side
+because the first examples are written with the low level interface and the later
+ones with the one line express calls.
+
+--------------------------------------------------------------------------------
+Lab01_02_scatter_example:
+--------------------------------------------------------------------------------
+An empty figure is created, then a scatter trace is added to it and the layout is
+filled in afterwards. The first output shows the axes before any trace exists,
+and the last one has a title and both axis labels. This is the difference between
+building a figure step by step and getting one back in a single call.
+
+--------------------------------------------------------------------------------
+Lab01_03_line_example:
+--------------------------------------------------------------------------------
+The same three steps are repeated with the mode switched from markers to lines.
+Only that one argument changes, which is the point the lab is making about the
+graph objects interface. The result is the monthly bicycle sales series with the
+peak in the middle of the period.
+
+--------------------------------------------------------------------------------
+Lab01_04_bar_example:
+--------------------------------------------------------------------------------
+The switch to plotly express is shown here. The grade labels and the scores are
+passed straight to the bar function together with a title, and the axes and the
+bars come back filled in. The comparison that took several calls before now takes
+one.
+
+--------------------------------------------------------------------------------
+Lab01_05_histogram_example:
+--------------------------------------------------------------------------------
+A normal distribution of heights is generated and handed to the histogram
+function. Only the values are passed, so the bins are chosen automatically. The
+shape of the output shows how the observations pile up around the mean, which is
+what a histogram is for.
+
+--------------------------------------------------------------------------------
+Lab01_06_bubble_example:
+--------------------------------------------------------------------------------
+Three columns are needed before the bubble chart can be drawn: city, crime count
+and year. The crime counts are summed per city first, and the result is plotted
+with the same column used for both the height and the size of each bubble. Seattle
+has the largest total, so it gets the largest circle.
+
+--------------------------------------------------------------------------------
+Lab01_07_pie_example:
+--------------------------------------------------------------------------------
+A small set of household expenses is drawn as a pie. One list holds the shares and
+another holds the labels, and the function matches them by position. The chart
+answers a question about how a whole is divided, which a bar chart would answer
+less directly.
+
+--------------------------------------------------------------------------------
+Lab01_08_sunburst_example:
+--------------------------------------------------------------------------------
+A sunburst is built from a table of characters, their parents and a value. The
+inner ring shows the root of the hierarchy and each outer ring moves one level
+down. The same figure could be read as a tree, but the rings keep the depth
+visible at a glance.
+
+--------------------------------------------------------------------------------
+Lab01_09_airline_data:
+--------------------------------------------------------------------------------
+The practice section switches to the flight dataset. The file is read from the
+course address and previewed, so the column names are visible before they are
+used. A sample of five hundred rows is taken with a fixed random state, which is
+why every chart later in the notebook can be reproduced.
+
+--------------------------------------------------------------------------------
+Lab01_10_practice_scatter:
+--------------------------------------------------------------------------------
+The first practice task asks for distance against departure time. A graph object
+scatter is used with red markers, and the title and both axis labels are set
+explicitly. The points bunch up at low distances across the whole day, which is
+the reading the lab states underneath.
+
+--------------------------------------------------------------------------------
+Lab01_11_practice_line:
+--------------------------------------------------------------------------------
+The monthly average arrival delay is computed first, then drawn as a green line.
+The dataframe is built before the plotting call, so the figure and the table can
+be checked against each other. The delay peaks in the middle of the year and falls
+back towards December.
+
+--------------------------------------------------------------------------------
+Lab01_12_practice_bar:
+--------------------------------------------------------------------------------
+Flights are totalled per destination state and drawn as vertical bars. The chart
+is built with the express function, so the grouping happens before the call and
+the bar function only plots. One state clearly receives the largest number of
+flights.
+
+--------------------------------------------------------------------------------
+Lab01_13_practice_histogram:
+--------------------------------------------------------------------------------
+Missing arrival delays are filled with zero before plotting, because a histogram
+cannot place empty cells into a bin. The distribution is then drawn from the
+column itself. Most flights arrive close to schedule and the counts fall away
+quickly as the delay grows.
+
+--------------------------------------------------------------------------------
+Lab01_14_practice_bubble:
+--------------------------------------------------------------------------------
+Flights are summed per reporting airline and plotted with the same column driving
+the height and the bubble size. The hover name is set to the airline code so that
+pointing at a circle names it. One carrier carries far more of the sampled flights
+than the others.
+
+--------------------------------------------------------------------------------
+Lab01_15_practice_pie:
+--------------------------------------------------------------------------------
+The pie is asked for with the month as the value and the distance group as the
+label, which is an unusual pairing but exactly what the task specifies. Each slice
+therefore shows how much of the total falls in that distance band for a given
+month.
+
+--------------------------------------------------------------------------------
+Lab01_16_practice_sunburst:
+--------------------------------------------------------------------------------
+The hierarchy runs from month to destination state, with the number of flights as
+the value of each sector. The inner ring is the month and the outer ring breaks it
+down by state. The width of each outer sector shows where the flights of that
+month went.
+
+--------------------------------------------------------------------------------
+Lab01_17_summary:
+--------------------------------------------------------------------------------
+The lab closes after both interfaces have been used for seven chart types. Graph
+objects give control over each trace and each layout setting, while express
+returns a finished figure in one call. The practice section applies both to the
+flight data.
+
+--------------------------------------------------------------------------------
+17 images, covering the whole notebook from the title cell to the closing remark.
+The lab is a tour of one library through two doors. The results look the same
+either way, but the long route makes each part of a figure visible, and the short
+route is what the dashboards in the following labs rely on.
+--------------------------------------------------------------------------------

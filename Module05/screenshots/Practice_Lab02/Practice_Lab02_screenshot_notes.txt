@@ -1,0 +1,14 @@
+----------------------------------------
+Practice_Lab02_00_theia_run:
+----------------------------------------
+The Eclipse Theia window with the practice project open. The editor shows Dash_wildfire.py from the imports down to the layout, and the integrated terminal has just run python Dash_wildfire.py: the last lines report the application on port 8050. The code and the running process sit in the same window.
+
+----------------------------------------
+Practice_Lab02_01_nsw_2005:
+----------------------------------------
+The dashboard as it opens: region New South Wales, year 2005. On the left the pie chart splits the monthly average estimated fire area across the twelve months, on the right the bar chart shows the average pixel count per month. April and May carry the largest share of the fire area in this year.
+
+----------------------------------------
+Practice_Lab02_02_queensland_2019:
+----------------------------------------
+The same dashboard after clicking Queensland and choosing 2019. Both titles follow the new selection and both charts are rebuilt, with December now dominating the pixel count. The pair of screenshots is the evidence that one callback drives both outputs from the two inputs.

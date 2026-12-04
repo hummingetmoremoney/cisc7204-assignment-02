@@ -1,0 +1,10 @@
+<script>
+  const base_url = "https://author-ide.skills.network/render?token=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJtZF9pbnN0cnVjdGlvbnNfdXJsIjoiaHR0cHM6Ly9jZi1jb3Vyc2VzLWRhdGEuczMudXMuY2xvdWQtb2JqZWN0LXN0b3JhZ2UuYXBwZG9tYWluLmNsb3VkL1lYRm9OTGt3Y3B3UGRwOXJlTnpBaWcvRFYwMTAxRU4tRmluYWwtQXNzaWduLVBhcnQyLXYxLm1kP3Q9MTc1ODc5ODQzOCIsInRvb2xfdHlwZSI6InRoZWlhIiwiYXRsYXNfZmlsZV9pZCI6Mzk5ODEwLCJhZG1pbiI6ZmFsc2UsImlhdCI6MTc1ODc5ODQzOH0.4M9fn4KxrOMIgPd_DNAQP0uuan1lVND9CaHf7F9wMD8";
+  const currentUrl = new URL(window.location.href);
+  const targetUrl = new URL(base_url);
+  const langParam = currentUrl.searchParams.get('lang');
+  if (langParam) {
+    targetUrl.searchParams.set('lang', langParam);
+  }
+  window.location.href = targetUrl.toString();
+</script>

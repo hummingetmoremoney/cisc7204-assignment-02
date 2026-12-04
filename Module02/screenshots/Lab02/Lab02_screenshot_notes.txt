@@ -1,0 +1,176 @@
+--------------------------------------------------------------------------------
+Lab02_01_import_and_load_data_part_1:
+--------------------------------------------------------------------------------
+The lab starts by loading the cleaned immigration table and printing the
+matplotlib version. The first rows and the shape are checked before any chart is
+attempted. The table lists every source country once, with one column per year
+since 1980.
+
+--------------------------------------------------------------------------------
+Lab02_01_import_and_load_data_part_2:
+--------------------------------------------------------------------------------
+Setting the country as the index removes that column from the data and makes it
+the label of each row instead. The shape printed afterwards shows the change. The
+final cell prepares the list of year labels used by every later selection.
+
+--------------------------------------------------------------------------------
+Lab02_02_pie_groupby:
+--------------------------------------------------------------------------------
+Before a pie chart can be drawn, the countries have to be folded into continents.
+The groupby call splits the rows by continent and sums the years in each group.
+Only the numeric columns take part, since adding the text columns has no meaning
+here. The printed type shows why a function must be applied before the result can
+be used.
+
+--------------------------------------------------------------------------------
+Lab02_03_pie_basic:
+--------------------------------------------------------------------------------
+The grouped totals are drawn as a pie. Percentages are printed inside each wedge,
+a start angle is fixed so the same continent always begins at the top, and a
+shadow is added. This first version is deliberately plain, and it already shows
+the problem that the next step fixes.
+
+--------------------------------------------------------------------------------
+Lab02_04_pie_improved:
+--------------------------------------------------------------------------------
+The labels are taken off the wedges and moved into a legend, which removes the
+overlapping text. Percentages are pushed outward, the title is lifted, and the
+figure is widened. Colours and explode stay commented out at this point, so only
+the layout changes.
+
+--------------------------------------------------------------------------------
+Lab02_05_exercise_pie_2013:
+--------------------------------------------------------------------------------
+The exercise repeats the pie for one year instead of the whole period. Working
+from the same grouped table, the last column answers a narrower question about
+recent arrivals. Three wedges are pulled out slightly, which separates the smaller
+shares that would otherwise be hard to read.
+
+--------------------------------------------------------------------------------
+Lab02_06_box_japan:
+--------------------------------------------------------------------------------
+A box plot is introduced on a single country. The row is kept as a dataframe
+rather than a series so that its summary statistics can be read later. The figure
+and the table are meant to be read together: the box marks the middle half of the
+years, and the table gives the exact quartiles behind it.
+
+--------------------------------------------------------------------------------
+Lab02_07_exercise_box_data:
+--------------------------------------------------------------------------------
+China and India are collected into one table so their distributions can be
+compared. The summary gives both countries side by side with the same statistics.
+The two averages come out close to each other, which is the reason the lab goes on
+to look at spread instead of the average.
+
+--------------------------------------------------------------------------------
+Lab02_08_box_china_india:
+--------------------------------------------------------------------------------
+Two boxes on one axis make the comparison immediate. The medians sit at almost the
+same height, but the Chinese box and its whiskers reach further on both sides. A
+wider spread means more variation between years, which the summary table alone
+does not make obvious.
+
+--------------------------------------------------------------------------------
+Lab02_09_box_horizontal:
+--------------------------------------------------------------------------------
+Rotating the boxes puts the country names on the vertical axis and the counts
+along the bottom, which is easier to read when the categories are words. The
+parameter controlling this is the one the text above the cell points at. It is set
+to False rather than True, because the default is vertical.
+
+--------------------------------------------------------------------------------
+Lab02_10_subplots_side_by_side:
+--------------------------------------------------------------------------------
+One figure is split into two panels. Each panel is created through add_subplot,
+and the plot calls receive it through the ax argument. The box plot and the line
+plot then describe the same two countries in two ways, and sharing one figure
+makes them read as a single statement.
+
+--------------------------------------------------------------------------------
+Lab02_11_exercise_decade_aggregate:
+--------------------------------------------------------------------------------
+The exercise moves from years to decades. The fifteen largest countries are kept,
+the year columns are grouped into three ten year blocks, and each block is summed
+per country. The result has three numbers per country, which is the shape a box
+plot needs.
+
+--------------------------------------------------------------------------------
+Lab02_12_decade_describe_and_box:
+--------------------------------------------------------------------------------
+The decade table is summarised and then drawn. The boxes show how the fifteen
+countries spread within each decade, and the shift from one decade to the next is
+visible at a glance. The summary supplies the figures that the boxes are built
+from, so the two outputs are read together.
+
+--------------------------------------------------------------------------------
+Lab02_13_outliers:
+--------------------------------------------------------------------------------
+The text explains the rule a value must break before it counts as an outlier, then
+applies it to the last decade. Only the countries above that threshold are
+returned. Two of them are the same two countries whose spread was examined
+earlier, which ties the two halves of the lab together.
+
+--------------------------------------------------------------------------------
+Lab02_14_scatter_total_trend:
+--------------------------------------------------------------------------------
+Total immigration per year is put in its own small table, with the year as an
+ordinary column rather than a label. A scatter plot then shows each year as one
+point. Nothing joins the points, so the reader sees the raw positions and can
+judge the trend without being led along it.
+
+--------------------------------------------------------------------------------
+Lab02_15_scatter_regression:
+--------------------------------------------------------------------------------
+A straight line is fitted through the points and drawn over the scatter, and the
+two coefficients are printed as an equation. Extending the line past the last year
+in the data is what allows an estimate for a later year to be made. The fitted
+values match what the figure shows.
+
+--------------------------------------------------------------------------------
+Lab02_16_exercise_scatter_dns:
+--------------------------------------------------------------------------------
+The exercise builds the same kind of table for three northern European countries.
+Their yearly counts are added into one column before plotting, so the scatter
+shows the combined flow rather than three separate series. The points sit far
+lower on the vertical axis than the national total, as expected for three small
+sources.
+
+--------------------------------------------------------------------------------
+Lab02_17_bubble_brazil_argentina_part_1:
+--------------------------------------------------------------------------------
+The bubble section starts by reshaping the whole table so that the year is a
+column and each country is a column of counts. The counts are then rescaled into
+the range between zero and one, which is what the marker sizes will be built from.
+No figure is produced yet.
+
+--------------------------------------------------------------------------------
+Lab02_17_bubble_brazil_argentina_part_2:
+--------------------------------------------------------------------------------
+Brazil is drawn first and Argentina is placed on the same axes, with the weights
+multiplied and shifted so that even the smallest year leaves a visible dot. The
+size of each circle therefore carries a third quantity. The two countries move
+together except around the crisis years, where Argentina pulls away.
+
+--------------------------------------------------------------------------------
+Lab02_18_exercise_bubble_china_india:
+--------------------------------------------------------------------------------
+The bubble plot is repeated for the two countries compared earlier. Each series is
+rescaled on its own, so the sizes describe the shape of the year to year change
+rather than the absolute level. The two rising bands of circles show growth that
+the box plots could only summarise as spread.
+
+--------------------------------------------------------------------------------
+Lab02_19_completion:
+--------------------------------------------------------------------------------
+The lab ends with four chart types built on one table. Pie charts answer questions
+about shares, box plots about spread, scatter plots about relationships, and
+bubble plots about three quantities at once. The choice between them follows from
+the question being asked, not from the data available.
+
+--------------------------------------------------------------------------------
+21 images, covering the whole notebook from the title cell to the closing remark.
+The lab is about matching a chart to a question. Each section ends with the reader
+able to say something about the data that the previous chart could not show, and
+the small settings, from start angle to marker size, are what make that difference
+legible.
+--------------------------------------------------------------------------------
